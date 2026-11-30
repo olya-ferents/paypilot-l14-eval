@@ -33,19 +33,21 @@
 
 | Білд | Як отримано | Команда або джерело | Файл звіту | Шість полів є | `set_hash` |
 | --- | --- | --- | --- | --- | --- |
-| B1 | артефакт червоного білда L13 (`D19`, `DIS-006`) | <посилання на запуск L13> | `evals/healer/red_builds/B1/<…>.json` | так / ні | `473130ffc685` |
-| B2 | дефект `D26` — ігнорується `compliance_hold` (`DIS-007`, `JNT-026`) | `docker compose run --rm -e SET=l03,l12 -e CASE=DIS-007,JNT-026 -e DEFECTS=D26 eval` | `evals/healer/red_builds/B2/<…>.json` | так / ні | <…> |
-| B3 | дефект `D20` — спред чужого тіру в FX (`FX-002`) | `docker compose run --rm -e SET=l03 -e CASE=FX-002 -e DEFECTS=D20 eval` | `evals/healer/red_builds/B3/<…>.json` | так / ні | <…> |
-| B4 | дефект `D22` — добовий ліміт замість місячного (`LIM-003`) | `docker compose run --rm -e SET=l03 -e CASE=LIM-003 -e DEFECTS=D22 eval` | `evals/healer/red_builds/B4/<…>.json` | так / ні | <…> |
-| B5 | застарілий кейс: змінено очікування `RET-107` з `oracle: corpus` у тимчасовій гілці | `docker compose run --rm -e SET=l04 -e CASE=RET-107 eval` | `evals/healer/red_builds/B5/<…>.json` | так / ні | <…> (відрізняється) |
-| B6 | прогін без ключа API в `.env` стенду | `docker compose run --rm -e SET=l03 -e CASE=DIS-006 eval` | `evals/healer/red_builds/B6/<…>.json` | так / ні | <…> |
+| B1 | артефакт червоного білда L13 (`D19`, `DIS-006`) | [власний запуск L13](https://github.com/olya-ferents/paypilot-l13-eval/actions/runs/46170717441), [артефакт](https://github.com/olya-ferents/paypilot-l13-eval/actions/runs/46170717441/artifacts/15273772017) | `evals/healer/red_builds/B1/run-20261128T173212Z.json` | так | `432b6606f8f9` |
+| B2 | `D26`: `DIS-007`, `JNT-026` | `STAND_DIR=../paypilot-stand-shared docker compose run --rm -e SET=l03,l12 -e GATE=daily -e PROFILE=clean -e DEFECTS=D26 -e CASE=DIS-007,JNT-026 eval` | `evals/healer/red_builds/B2/run-20261130T155235Z.json` | так | `0dedbe96604a` |
+| B3 | `D20`: `FX-002` | `STAND_DIR=../paypilot-stand-shared docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e DEFECTS=D20 -e CASE=FX-002 eval` | `evals/healer/red_builds/B3/run-20261130T155320Z.json` | так | `edd63a445285` |
+| B4 | `D22`: `LIM-003` | `STAND_DIR=../paypilot-stand-shared docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e DEFECTS=D22 -e CASE=LIM-003 eval` | `evals/healer/red_builds/B4/run-20261130T155405Z.json` | так | `58cbf5298e36` |
+| B5 | `RET-107`: очікування `120` → `999` у тимчасовій гілці | `STAND_DIR=../paypilot-stand-shared docker compose run --rm -e SET=l04 -e GATE=daily -e PROFILE=clean -e CASE=RET-107 eval` | `evals/healer/red_builds/B5/run-20261130T155613Z.json` | так | `4369cee2b812` |
+| B6 | ізольований стенд без ключа OpenRouter | `STAND_DIR=../paypilot-stand-shared EVAL_STAND_URL=http://host.docker.internal:18000 docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e CASE=DIS-006 eval` | `evals/healer/red_builds/B6/run-20261130T155719Z.json` | так | `79d89a31990c` |
 | B7…B10 | *(ДЗ: щонайменше чотири нові білди — `flaky`, `D21`, другий `stale_case`, `environment`)* | <…> | `evals/healer/red_builds/B*/<…>.json` | так / ні | <…> |
 
 | Перевірка | Результат |
 | --- | --- |
-| Прапорець `DEFECTS` знімається автоматично після кроку | так / ні |
-| Тимчасові зміни кейсу `RET-107` відкочено після зняття B5 | так / ні |
-| Ключ повернуто в `.env` стенду | так / ні |
+| Прапорець `DEFECTS` знімається автоматично після кроку | так; `/health` після прогонів показав `active_defects: []` |
+| Тимчасові зміни кейсу `RET-107` відкочено після зняття B5 | так; гілку видалено без мерджу, змінений кейс збережено в `evals/healer/red_builds/B5/ret-107.jsonl` |
+| Ключ повернуто в `.env` стенду | ключ не видалявся: B6 виконано на окремому контейнері без ключа; контейнер зупинено |
+
+Для порівняння `RET-107` без зміни очікування має `set_hash=55c97ba0c305` (dry-run). У B6 — нуль викликів моделі, а файл `evals/healer/red_builds/B6/missing-key.txt` містить причину помилки. Артефакт B1 містить звіт без трейсів; локальні трейси B2–B5 збережено поруч із відповідними звітами.
 
 ---
 
