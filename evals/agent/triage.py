@@ -92,7 +92,7 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {or_key}"}
         payload = json.dumps({
             "model": model,
-            "max_tokens": 500,
+            "max_tokens": 2000,
             "temperature": 0,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
         }).encode("utf-8")
