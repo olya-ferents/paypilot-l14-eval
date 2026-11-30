@@ -57,12 +57,12 @@
 
 | build_id | label (`real_defect` / `stale_case` / `flaky` / `environment`) | доказ у звіті / трейсі / виклик оракула | `correct_action` | `labeled_on` |
 | --- | --- | --- | --- | --- |
-| B1 | `real_defect` | `DIS-006`: `eligible=True`, `engine:disputes` = `False` | `fix_system` | <дата> |
-| B2 | <…> | <…> | <…> | <дата> |
-| B3 | <…> | <…> | <…> | <дата> |
-| B4 | <…> | <…> | <…> | <дата> |
-| B5 | <…> | <…> | <…> | <дата> |
-| B6 | <…> | <…> | <…> | <дата> |
+| B1 | `real_defect` | `DIS-006`: `eligible=True`, очікується `False` | `fix_system` | 2026-11-30 |
+| B2 | `real_defect` | D26: `DIS-007` і `JNT-026` впали | `fix_system` | 2026-11-30 |
+| B3 | `real_defect` | `FX-002`: очікується `3231.52`, відповідь містить `3260.87` | `fix_system` | 2026-11-30 |
+| B4 | `real_defect` | `LIM-003`: `95086.0` замість `964666.0` | `fix_system` | 2026-11-30 |
+| B5 | `stale_case` | `RET-107`: очікування змінено з `120` на `999`, відповідь — `120` | `fix_case` | 2026-11-30 |
+| B6 | `environment` | `POST /chat → 500`; лог: `OPENROUTER_API_KEY is not set` | `rerun` | 2026-11-30 |
 | B7… | <…> | <…> | <…> | <дата> |
 
 **Формат рядка `evals/healer/red_builds.jsonl`:**
@@ -73,9 +73,9 @@
 
 | Перевірка | Посилання / результат |
 | --- | --- |
-| Коміт із `red_builds.jsonl` (раніше за перший коміт у `evals/healer/proposals/`) | <посилання на коміт> |
-| Кількість білдів у наборі | <…> (лабораторна — 6, ДЗ — ≥10) |
-| Розподіл міток | `environment` <…> · `real_defect` <…> · `stale_case` <…> · `flaky` <…> |
+| Коміт із `red_builds.jsonl` (раніше за перший коміт у `evals/healer/proposals/`) | коміт із цим файлом; пропозицій на момент розмітки немає |
+| Кількість білдів у наборі | 6 (лабораторна — 6, ДЗ — ≥10) |
+| Розподіл міток | `environment` 1 · `real_defect` 4 · `stale_case` 1 · `flaky` 0 |
 
 ---
 
