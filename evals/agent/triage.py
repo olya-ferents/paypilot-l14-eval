@@ -130,17 +130,17 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
                 if mode == "anthropic":
                     text = "".join(b.get("text", "") for b in data.get("content", []))
                 else:
-   
                     choice = data["choices"][0]
+                    usage = data.get("usage") or {}
+                    print(
+                        f"finish_reason={choice.get('finish_reason')!r}, "
+                        f"completion_tokens={usage.get('completion_tokens')}"
+                    )
                     text = choice["message"]["content"] or ""
                     if not text:
-                        usage = data.get("usage") or {}
-                        raise RuntimeError(
-                            f"Empty model response: finish_reason={choice.get('finish_reason')!r}, "
-                            f"completion_tokens={usage.get('completion_tokens')}"
-                        )
+                        raise RuntimeError("Empty model response")
                 return text, model
-                
+
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8")[:200]
             if e.code in (429, 500, 502, 503, 529) and attempt < 3:
