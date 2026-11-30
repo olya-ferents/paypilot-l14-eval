@@ -96,21 +96,23 @@
 
 | Поле | Значення |
 | --- | --- |
-| Режими `evals/agent/triage.py` | `review` / `triage` / `heal` — так / ні |
-| Хто писав агента | заготовка кіта / я / асистент + Generation Review Log |
-| Job `triage`: `needs: daily` і `if: failure() && github.event_name == 'pull_request'` | так / ні |
+| Режими `evals/agent/triage.py` | `review` / `triage` / `heal` — так |
+| Хто писав агента | заготовка кіта; діагностика відповіді та ліміт OpenRouter змінені під час лабораторної за участі асистента |
+| Job `triage`: `needs: daily` і `if: failure() && github.event_name == 'pull_request'` | так |
 | `permissions` job'а | `contents: read` · `pull-requests: write` |
-| Ім'я артефакту в `download-artifact` збігається з L13 (`eval-report`) | так / ні |
-| PR із `DEFECTS: D19` (посилання, закрито без мерджу) | <…> |
-| Коментар агента (посилання) | <…> |
-| Запасний хід (`triage.py review` локально, коментар вставлено руками) | так / ні |
-| Агент не реагує на власний коментар (`on: pull_request`, не `issue_comment`) | так / ні |
+| Ім'я артефакту в `download-artifact` збігається з L13 (`eval-report`) | так |
+| PR із `DEFECTS: D19` (посилання, закрито без мерджу) | [PR #1](https://github.com/olya-ferents/paypilot-l14-eval/pull/1), закрито без мерджу |
+| Коментар агента (посилання) | [коментар github-actions](https://github.com/olya-ferents/paypilot-l14-eval/pull/1#issuecomment-7287919892) |
+| Запасний хід (`triage.py review` локально, коментар вставлено руками) | ні |
+| Агент не реагує на власний коментар (`on: pull_request`, не `issue_comment`) | так; `issue_comment` не є тригером workflow |
 
 **Коментар агента** *(скопіюйте)*:
 
 | Гіпотеза | Доказ (поле звіту / спан / виклик оракула) | Посилання на артефакт | Збігається з вашою міткою B1 |
 | --- | --- | --- | --- |
-| <…> | <…> | <…> | так / ні |
+| `stale_case` / `fix_case`, confidence `low` | `DIS-006`: `eligible=True`, очікується `False`; результат інструмента має `window_days=90` | [запуск із артефактом](https://github.com/olya-ferents/paypilot-l14-eval/actions/runs/46484148956) | ні: B1 розмічено як `real_defect` |
+
+Агент запропонував `sets/l03 case DIS-006` як ціль, але позначив її `needs_human=True` і `blocked_by_boundary=True`; правку не застосовано. Перші запуски `triage` завершилися помилкою: спочатку ключ не надходив у job, а потім модель вичерпала ліміт 500 токенів. Після збільшення ліміту OpenRouter до 2000 job завершився успішно.
 
 ---
 
