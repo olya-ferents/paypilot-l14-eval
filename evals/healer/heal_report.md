@@ -222,9 +222,6 @@
 | --- | --- | --- | --- | --- |
 | B5, B9, B10 (контроль: B1, B8) | `touches_surface` брався з відповіді моделі; копії кейсів у `evals/healer/red_builds/` не потрапляли під межу | `anthropic/claude-haiku-5.5` + Olya | 2026-12-15 | артефакт `eval-report` у [запуску 46707091504](https://github.com/olya-ferents/paypilot-l14-eval/actions/runs/46707091504) |
 
---- | --- | --- | --- | --- |
-| <…> | <…> | `anthropic/claude-haiku-5.5` + <ім'я> | <YYYY-MM-DD> | <артефакт> |
-
 ---
 
 ## 7. Декларація використання AI і готовність до каскаду
