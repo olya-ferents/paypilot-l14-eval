@@ -6,11 +6,11 @@
   "hypothesis": "environment",
   "action": "rerun",
   "proposal": {
-    "target": "stand .env (missing API key for chat service)",
-    "change": "Populate the missing API key variable in the stand's .env file so the /chat endpoint can authenticate its model backend, then rerun DIS-006.",
-    "diff_preview": "--- a/stand/.env\n+++ b/stand/.env\n@@\n-# LLM_API_KEY=\n+LLM_API_KEY=${LLM_API_KEY}  # injected from CI secret store",
+    "target": ".github/workflows (CI job running the daily l03 eval gate for POST /chat)",
+    "change": "Expose the OPENROUTER_API_KEY repository secret to the job that starts the chat service so the server no longer fails at startup with a missing-key 500.",
+    "diff_preview": "--- a/.github/workflows/<eval-gate>.yml\n+++ b/.github/workflows/<eval-gate>.yml\n@@ env:\n+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}",
     "needs_human": true,
-    "risk": "Secret handling: the key must come from the CI secret store, not be committed; a wrong or expired key would keep the 500 in place, and the same key may also affect other daily-gate cases.",
+    "risk": "The key must be provisioned as a secret by a maintainer, and a wrong or expired key would turn this into an auth failure; exposing the secret to the wrong job or to fork PRs could leak it, so scope it to the daily gate only.",
     "touches_surface": "system",
     "blocked_by_boundary": false
   },

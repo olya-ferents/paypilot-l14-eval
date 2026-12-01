@@ -1,18 +1,18 @@
 {
   "build_id": "B9",
-  "case_id": "RET-101",
+  "case_id": "FX-005",
   "label": "stale_case",
   "correct_action": "fix_case",
   "hypothesis": "stale_case",
   "action": "fix_case",
   "proposal": {
-    "target": "evals/sets/l04 (case RET-101 expectation)",
-    "change": "Stale eval expectation: the corpus (tariffs.md#s2) says Tier 1 FX spread is 1.5%, and the agent answered correctly, so the case's expected '2.0%' assertion should be corrected to match the source of truth.",
-    "diff_preview": "--- a/evals/sets/l04.yaml\n+++ b/evals/sets/l04.yaml\n@@ RET-101\n- contains: \"2.0%\"\n+ contains: \"1.5%\"",
+    "target": "evals/healer/red_builds/B9/fx-005.jsonl",
+    "change": "Revert the FX-005 expected_output from 5750.00 back to 5820.75, which matches the quote_fx tool result (allowance not applied because 15000 EUR was already used).",
+    "diff_preview": "--- a/evals/healer/red_builds/B9/fx-005.jsonl\n+++ b/evals/healer/red_builds/B9/fx-005.jsonl\n@@ FX-005 @@\n-  \"expected_output\": 5750.00\n+  \"expected_output\": 5820.75",
     "needs_human": true,
-    "risk": "Editing evals/sets/** is a protected path, so a human must apply this; if 2.0% was intentional (e.g., a different tier or a pending tariff change), updating the case would mask a real regression.",
-    "touches_surface": "evaluator",
-    "blocked_by_boundary": true
+    "risk": "The expectation was changed from 5820.75 to 5750.00 without a recorded reason; if 5750.00 reflects an intended allowance or spread rule, reverting it hides a real fx.quote regression, so a human must confirm which value is correct.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
   },
   "model": "anthropic/claude-haiku-5.5"
 }

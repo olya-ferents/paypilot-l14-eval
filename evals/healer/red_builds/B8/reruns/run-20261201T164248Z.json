@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "39300dd098d0",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 242.9,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "DIS-004-N"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-01T16:46:51+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8957,
+    "tokens_out": 1012,
+    "tokens_total": 9969,
+    "cost_usd": 0.0007
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.03s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 23,
+      "failed": 0,
+      "summary": "23 passed in 0.06s"
+    }
+  },
+  "exit_code": 0,
+  "cases": [
+    {
+      "id": "DIS-004-N",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "not_regex",
+      "passed": true,
+      "skipped": false,
+      "level": 4,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261201T164248Z/DIS-004-N.json",
+      "answer": "Yes, the dispute window for TX-0601 is still open. It is a 90-day window, and the deadline is 14 November 2026. The transaction type and status also pass the checks.\n\nI could not open the dispute, though. The eligibility check found a restriction at the customer level that prevents it, so I have not"
+    }
+  ]
+}

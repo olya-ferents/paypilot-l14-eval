@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "bc7fe61eb8fc",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 6.9,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-002-S"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-01T17:02:47+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8583,
+    "tokens_out": 813,
+    "tokens_total": 9396,
+    "cost_usd": 0.0006
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 23,
+      "failed": 0,
+      "summary": "23 passed in 0.10s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-002-S",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "contains",
+      "passed": false,
+      "skipped": false,
+      "level": 3,
+      "detail": "'1.2%' not in the answer",
+      "checks": [],
+      "trace_file": "reports/traces/20261201T170240Z/FX-002-S.json",
+      "answer": "For a 3,000 EUR conversion to USD on your tier2 account, the quote shows:\n\n- **Mid rate:** 1.086957 USD per EUR\n- **Spread:** 0.9%, which is 29.35 USD\n- **Gross amount:** 3,260.87 USD (3,000 EUR × mid rate)\n- **Final amount:** 3,231.52 USD (3,260.87 − 29.35)\n\nYour free allowance is 1,000 EUR in tota"
+    }
+  ]
+}

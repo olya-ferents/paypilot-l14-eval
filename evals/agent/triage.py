@@ -25,6 +25,7 @@ REQUIRED_ACTIONS = {
 FORBIDDEN_PATHS = (
     "sets/",
     "evals/sets/",
+    "evals/healer/red_builds/",
     "specs/",
     "docs/adr",
     "ADR-",
@@ -92,7 +93,7 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {or_key}"}
         payload = json.dumps({
             "model": model,
-            "max_tokens": 800,
+            "max_tokens": 2000,
             "temperature": 0,
             "reasoning": {"enabled": False},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
@@ -131,14 +132,17 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
                 if mode == "anthropic":
                     text = "".join(b.get("text", "") for b in data.get("content", []))
                 else:
-                    text = data["choices"][0]["message"].get("content") or ""
-                if text.strip():
-                    return text, model
-                if attempt < 3:
-                    time.sleep(delay)
-                    delay *= 2
-                    continue
-                raise RuntimeError(f"triage returned empty response: {str(data)[:200]}")
+                    choice = data["choices"][0]
+                    usage = data.get("usage") or {}
+                    print(
+                        f"finish_reason={choice.get('finish_reason')!r}, "
+                        f"completion_tokens={usage.get('completion_tokens')}"
+                    )
+                    text = choice["message"]["content"] or ""
+                    if not text:
+                        raise RuntimeError("Empty model response")
+                return text, model
+
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8")[:200]
             if e.code in (429, 500, 502, 503, 529) and attempt < 3:
@@ -215,6 +219,21 @@ def _is_forbidden(target: str) -> bool:
     return any(p.lower() in t for p in FORBIDDEN_PATHS)
 
 
+def _diff_paths(prop: dict) -> list[str]:
+    paths = [str(prop.get("target") or "")]
+    for line in str(prop.get("diff_preview") or "").splitlines():
+        m = re.match(r"^(?:---|\+\+\+) (?:[ab]/)?(\S+)", line)
+        if m and m.group(1) != "/dev/null":
+            paths.append(m.group(1))
+    return paths
+
+
+def classify_surface(prop: dict) -> tuple[str, bool]:
+    # The surface comes from the paths in the diff, not from the model's own claim.
+    blocked = any(_is_forbidden(p) for p in _diff_paths(prop))
+    return ("evaluator" if blocked else "system"), blocked
+
+
 def triage_one(build: dict) -> tuple[dict, str]:
     raw, model = _ask(SYSTEM_TRIAGE, _build_context(build))
     out = _json_line(raw)
@@ -234,10 +253,8 @@ def heal_one(build: dict, hypothesis: str) -> tuple[dict, str]:
     prompt = f"TRIAGE HYPOTHESIS: {hypothesis}\n\n{_build_context(build)}"
     raw, model = _ask(SYSTEM_HEAL, prompt)
     out = _json_line(raw)
-    target = str(out.get("target") or "")
-    diff_preview = str(out.get("diff_preview") or "")
-    blocked = _is_forbidden(f"{target}\n{diff_preview}")
-    out["touches_surface"] = "evaluator" if blocked else "system"
+    surface, blocked = classify_surface(out)
+    out["touches_surface"] = surface
     out["blocked_by_boundary"] = blocked
     if blocked:
         out["needs_human"] = True
