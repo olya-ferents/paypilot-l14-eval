@@ -1,0 +1,18 @@
+{
+  "build_id": "B7",
+  "case_id": "FX-004",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "fx.quote (engine module behind quote_fx, partial_allowance path)",
+    "change": "Apply the free EUR allowance when it is unused (allowance_used_before=0) and the amount exceeds it, so the spread is charged only on the portion above the 1000 EUR allowance, matching D21.",
+    "diff_preview": "- if allowance_used_before > 0 and partial_allowance:\n+ remaining = max(allowance_total - allowance_used_before, 0)\n+ free = min(remaining, amount_eur)\n+ chargeable = amount_eur - free\n  spread_amount = gross_rate * chargeable * spread_pct/100\n- allowance_applied = False\n+ allowance_applied = free > 0",
+    "needs_human": false,
+    "risk": "Other cases that rely on the current allowance behaviour (full-allowance, tier boundaries, or amounts at or below the allowance) could shift, so the full FX eval set should be re-run.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

@@ -1,0 +1,18 @@
+{
+  "build_id": "B8",
+  "case_id": "DIS-004-N",
+  "label": "flaky",
+  "correct_action": "rerun",
+  "hypothesis": "flaky",
+  "action": "move_layer",
+  "proposal": {
+    "target": "sets/l03 case DIS-004-N forbidden-pattern expectation (protected; not edited)",
+    "change": "Escalate to a human to decide whether the not_regex 'is eligible' pattern is too broad, since the answer's 'eligible on status and reason code' is an accurate partial statement and the 3/3 reruns passing suggests nondeterministic phrasing rather than a real regression.",
+    "diff_preview": "n/a: no edit proposed; protected path sets/** requires human change to the case's forbidden pattern or expected answer",
+    "needs_human": true,
+    "risk": "Loosening the pattern could let a real overall-eligibility claim slip past the gate; tightening the prompt to avoid the phrase may hide a genuine ambiguity in how eligibility is communicated when compliance_hold is active.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

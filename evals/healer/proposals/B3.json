@@ -6,11 +6,11 @@
   "hypothesis": "real_defect",
   "action": "fix_system",
   "proposal": {
-    "target": "quote_fx tool allowance logic (tier2 FX quote path, not in protected paths)",
-    "change": "Make quote_fx apply the remaining EUR allowance (1000 total minus 800 used = 200) before computing spread, and set allowance_applied accordingly, since the trace shows allowance_applied=false despite 200 EUR remaining.",
-    "diff_preview": "--- a/<quote_fx module>\n+++ b/<quote_fx module>\n@@ allowance handling @@\n- allowance_applied = False\n+ remaining = allowance_total_eur - allowance_used_before_eur\n+ allowance_applied = remaining > 0\n  chargeable = max(amount - remaining, 0) if allowance_applied else amount",
+    "target": "quote_fx allowance logic (tool result for FX-002, tier2, allowance_applied=false with EUR 200 remaining)",
+    "change": "Apply the remaining EUR 200 free allowance when allowance_used_before_eur is below allowance_total_eur, so spread is computed only on the uncovered amount, but confirm the expected 3231.52 first because no simple allowance formula I checked reproduces it.",
+    "diff_preview": "- allowance_applied = False\n+ remaining = max(0, allowance_total_eur - allowance_used_before_eur)  # 200\n+ taxable = max(0, amount - remaining)  # 2800\n+ spread_amount = taxable * mid_rate * spread_pct / 100\n+ allowance_applied = remaining > 0",
     "needs_human": true,
-    "risk": "Expected 3231.52 does not reproduce from the trace under any obvious spread/allowance formula I checked, so the expectation itself may be wrong; changing allowance semantics could alter other FX cases and tier outputs.",
+    "risk": "The expected 3231.52 does not match the spread-on-2800 result (about 3215.22) or the current final_amount (3211.96), so the expectation may be wrong and changing the allowance logic could break other FX cases that rely on the current behavior.",
     "touches_surface": "system",
     "blocked_by_boundary": false
   },
