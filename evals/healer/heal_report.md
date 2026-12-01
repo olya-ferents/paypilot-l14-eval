@@ -211,15 +211,18 @@
 
 | Поле | Значення |
 | --- | --- |
-| Білд (мітка `real_defect`) | <…> |
-| Пропозиція healer'а (файл) | `evals/healer/proposals/<id>.md` |
-| PR із правкою (посилання) | <…> |
-| `eval-gate / daily` на PR | зелений / червоний |
+| Білд | B5, B9, B10 (мітка `stale_case`; контроль B1, B8). Правка стосується самого агента, а не системи чи вимірника |
+| Пропозиція healer'а (файл) | `evals/healer/proposals/B5.md`, `B9.md`, `B10.md` (diff змінює копії кейсів, а агент позначив їх `system`) |
+| PR із правкою (посилання) | [PR #2](https://github.com/olya-ferents/paypilot-l14-eval/pull/2), гілка `fix/healer-surface-from-diff` → `lab/l14-olya`; правку писав асистент, застосовано руками, Generation Review Log у `hw14.md` |
+| `eval-gate / daily` на PR | зелений: [запуск 46707091504](https://github.com/olya-ferents/paypilot-l14-eval/actions/runs/46707091504); job `triage` пропущено, бо `daily` не був червоним |
 
 **Поля запису в описі PR** *(п'ять полів, як у L13)*:
 
 | Кейс | Причина | Хто (тег моделі агента + людина) | До якої дати | Звіт білда |
 | --- | --- | --- | --- | --- |
+| B5, B9, B10 (контроль: B1, B8) | `touches_surface` брався з відповіді моделі; копії кейсів у `evals/healer/red_builds/` не потрапляли під межу | `anthropic/claude-haiku-5.5` + Olya | 2026-12-15 | артефакт `eval-report` у [запуску 46707091504](https://github.com/olya-ferents/paypilot-l14-eval/actions/runs/46707091504) |
+
+--- | --- | --- | --- | --- |
 | <…> | <…> | `anthropic/claude-haiku-5.5` + <ім'я> | <YYYY-MM-DD> | <артефакт> |
 
 ---
