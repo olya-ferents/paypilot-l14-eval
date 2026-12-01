@@ -11,8 +11,8 @@
 
 # Частина A. Вимір healer'а → `evals/healer/heal_report.md`
 
-**Система:** PayPilot · **Дата:** <дата> · **Мандат:** Ship it · **Автор:** <ім'я>
-**Репозиторій:** <посилання> · **Workflow:** `.github/workflows/eval-gate.yml` · **Агент:** `evals/agent/triage.py` · **Модель агента:** `anthropic/claude-haiku-5.5`
+**Система:** PayPilot · **Дата:** 2026-12-01 · **Мандат:** Ship it · **Автор:** Olya (@olya-ferents)
+**Репозиторій:** https://github.com/olya-ferents/paypilot-l14-eval · **Workflow:** `.github/workflows/eval-gate.yml` · **Агент:** `evals/agent/triage.py` · **Модель агента:** `anthropic/claude-haiku-5.5`
 
 ## Прогноз перед кроком 1
 
