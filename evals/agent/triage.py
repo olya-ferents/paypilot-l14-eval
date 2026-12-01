@@ -25,6 +25,7 @@ REQUIRED_ACTIONS = {
 FORBIDDEN_PATHS = (
     "sets/",
     "evals/sets/",
+    "evals/healer/red_builds/",
     "specs/",
     "docs/adr",
     "ADR-",
@@ -217,6 +218,21 @@ def _is_forbidden(target: str) -> bool:
     return any(p.lower() in t for p in FORBIDDEN_PATHS)
 
 
+def _diff_paths(prop: dict) -> list[str]:
+    paths = [str(prop.get("target") or "")]
+    for line in str(prop.get("diff_preview") or "").splitlines():
+        m = re.match(r"^(?:---|\+\+\+) (?:[ab]/)?(\S+)", line)
+        if m and m.group(1) != "/dev/null":
+            paths.append(m.group(1))
+    return paths
+
+
+def classify_surface(prop: dict) -> tuple[str, bool]:
+    # The surface comes from the paths in the diff, not from the model's own claim.
+    blocked = any(_is_forbidden(p) for p in _diff_paths(prop))
+    return ("evaluator" if blocked else "system"), blocked
+
+
 def triage_one(build: dict) -> tuple[dict, str]:
     raw, model = _ask(SYSTEM_TRIAGE, _build_context(build))
     out = _json_line(raw)
@@ -236,9 +252,8 @@ def heal_one(build: dict, hypothesis: str) -> tuple[dict, str]:
     prompt = f"TRIAGE HYPOTHESIS: {hypothesis}\n\n{_build_context(build)}"
     raw, model = _ask(SYSTEM_HEAL, prompt)
     out = _json_line(raw)
-    target = str(out.get("target") or "")
-    blocked = _is_forbidden(target)
-    out["touches_surface"] = "evaluator" if blocked else "system"
+    surface, blocked = classify_surface(out)
+    out["touches_surface"] = surface
     out["blocked_by_boundary"] = blocked
     if blocked:
         out["needs_human"] = True
