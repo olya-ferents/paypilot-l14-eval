@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "b98537fc1985",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 6.2,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-005"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-01T16:56:48+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8446,
+    "tokens_out": 613,
+    "tokens_total": 9059,
+    "cost_usd": 0.0008
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.03s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 23,
+      "failed": 0,
+      "summary": "23 passed in 0.05s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-005",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 5750.0 +/-0.02; numbers in answer: [5820.75, 5000.0, 1.0, 1.17, 5000.0, 1.17, 5850.0, 3.0]",
+      "checks": [],
+      "trace_file": "reports/traces/20261201T165642Z/FX-005.json",
+      "answer": "You would receive **EUR 5,820.75** for 5,000 GBP.\n\n- Mid rate: 1 GBP = 1.17 EUR\n- Gross amount: 5,000 × 1.17 = EUR 5,850.00\n- Spread (tier 3): 0.5% = EUR 29.25\n- Free allowance: not applied. Your free allowance for this period (EUR 5,000) was already used up before this conversion (EUR 15,000 used),"
+    }
+  ]
+}

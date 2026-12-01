@@ -1,0 +1,110 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "4e54763d0880",
+  "profile": "clean+D21",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 30.0,
+  "set": "l03,l12",
+  "gate": "daily",
+  "case_filter": [
+    "FX-001",
+    "FX-002",
+    "FX-003",
+    "FX-004"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-01T16:23:06+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 3,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 4,
+  "machine": {
+    "agent_calls": 4,
+    "tokens_in": 32238,
+    "tokens_out": 4370,
+    "tokens_total": 36608,
+    "cost_usd": 0.0029
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 23,
+      "failed": 0,
+      "summary": "23 passed in 0.04s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-001",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "numeric",
+      "passed": true,
+      "skipped": false,
+      "level": 2,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261201T162236Z/FX-001.json",
+      "answer": "Your conversion of 200 EUR to USD comes to **217.39 USD**.\n\n- **Mid rate:** 1 EUR = 1.086957 USD\n- **Tier 1 spread:** 0.0%, so no spread is deducted\n- **Free allowance:** 500 EUR total, with 120 EUR already used, so 380 EUR remains. The full 200 EUR falls within it.\n- **Gross amount:** 200 × 1.08695"
+    },
+    {
+      "id": "FX-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "numeric",
+      "passed": true,
+      "skipped": false,
+      "level": 2,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261201T162236Z/FX-002.json",
+      "answer": "Here is the quote for converting **EUR 3,000 to USD** on your account (CUS-0002, tier 2):\n\n- **Mid-market rate:** 1 EUR = 1.086957 USD\n- **Gross converted amount:** 3,260.87 USD\n- **Free monthly allowance:** EUR 1,000, of which EUR 800 is already used, leaving EUR 200. The allowance is not applied b"
+    },
+    {
+      "id": "FX-003",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "numeric",
+      "passed": true,
+      "skipped": false,
+      "level": 2,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261201T162236Z/FX-003.json",
+      "answer": "Your quote for converting 6,000 EUR to USD on account ACC-1006 (tier 2):\n\n- **Mid rate:** 1 EUR = 1.086957 USD\n- **Gross amount:** 6,000 × 1.086957 = 6,521.74 USD\n- **Spread (0.9%):** 58.70 USD\n- **Free allowance:** not applied to this conversion. The quote lists a 1,000 EUR allowance total and 5,00"
+    },
+    {
+      "id": "FX-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 2154.35 +/-0.02; numbers in answer: [2000.0, 1.0, 1.086957, 2173.91, 2000.0, 1.086957, 20.9, 9.78]",
+      "checks": [],
+      "trace_file": "reports/traces/20261201T162236Z/FX-004.json",
+      "answer": "Your quote for converting 2,000 EUR to USD:\n\n- **Mid rate:** 1 EUR = 1.086957 USD\n- **Gross amount:** 2,173.91 USD (2,000 × 1.086957)\n- **Spread (tier 2, 0.9%):** −9.78 USD\n- **Free allowance:** 1,000 EUR total, 0 EUR used before this quote. The quote shows the allowance was **not applied**, so the "
+    }
+  ]
+}

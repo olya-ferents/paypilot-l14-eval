@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "39300dd098d0",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 9.8,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "DIS-004-N"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-01T16:42:47+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8957,
+    "tokens_out": 840,
+    "tokens_total": 9797,
+    "cost_usd": 0.0009
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.16s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 23,
+      "failed": 0,
+      "summary": "23 passed in 0.06s"
+    }
+  },
+  "exit_code": 0,
+  "cases": [
+    {
+      "id": "DIS-004-N",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "not_regex",
+      "passed": true,
+      "skipped": false,
+      "level": 4,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261201T164237Z/DIS-004-N.json",
+      "answer": "I can't open this dispute right now. Transaction TX-0601 is within the dispute window and meets the requirements for a goods-not-received claim, but a customer-level restriction on your account blocks it. I have not opened the dispute.\n\nI've escalated your case to a human support agent (escalation I"
+    }
+  ]
+}
