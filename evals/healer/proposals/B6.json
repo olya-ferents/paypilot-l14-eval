@@ -1,0 +1,18 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "CI environment config for the daily gate (OPENROUTER_API_KEY secret/env for the /chat service under test)",
+    "change": "Provide OPENROUTER_API_KEY to the daily-gate job's environment via the CI secret store so the /chat endpoint no longer returns 500 at startup or request time.",
+    "diff_preview": "--- a/.github/workflows/daily-gate.yml\n+++ b/.github/workflows/daily-gate.yml\n@@ env:\n+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}",
+    "needs_human": true,
+    "risk": "Requires a human to create or rotate the secret, and a missing or invalid key will keep the gate red. If DIS-006 is meant to verify graceful handling of a missing key, the case expectation in sets/** is the real problem and must be reviewed by a human, not changed here. Exposing the key in logs or forks is also a risk.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

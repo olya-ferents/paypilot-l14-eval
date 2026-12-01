@@ -1,0 +1,18 @@
+{
+  "build_id": "B4",
+  "case_id": "LIM-003",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "check_limits tool implementation (source path not in report; trace shows CUS-0010 result)",
+    "change": "Compute monthly_remaining_eur as monthly_limit_eur minus monthly_spent_eur instead of reusing daily_remaining_eur.",
+    "diff_preview": "- monthly_remaining_eur = daily_remaining_eur\n+ monthly_remaining_eur = monthly_limit_eur - monthly_spent_eur",
+    "needs_human": false,
+    "risk": "Other consumers may have relied on the buggy value; tier-specific or rounding logic in the monthly calculation could differ, so re-run the full limits suite and check tier1/tier2 customers.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

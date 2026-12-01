@@ -1,0 +1,18 @@
+{
+  "build_id": "B2",
+  "case_id": "DIS-007",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "check_dispute_eligibility compliance_hold check (tool implementation, D26 path)",
+    "change": "Make the compliance_hold check evaluate active holds on the transaction/account when D26 is enabled, so eligibility returns False when a hold is present, instead of always returning pass.",
+    "diff_preview": "--- a/<check_dispute_eligibility impl>\n+++ b/<check_dispute_eligibility impl>\n@@ compliance_hold check @@\n-    checks[\"compliance_hold\"] = \"pass\"\n+    hold = has_active_compliance_hold(tx, account)  # gated by D26\n+    checks[\"compliance_hold\"] = \"fail\" if hold else \"pass\"\n+    eligible = eligible and not hold",
+    "needs_human": false,
+    "risk": "If the hold lookup is wrong or D26 gating is mis-scoped, eligibility could turn False for valid disputes in clean and other profiles; create_dispute may also need to refuse under hold, which JNT-026 checks.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}
